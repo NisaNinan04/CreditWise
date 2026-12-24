@@ -1,0 +1,25 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+coverage/
+client/.vite/
+
+# Local environment files; keep safe example templates versionable
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local workspace data and temporary writes
+server/data/*.json
+server/data/*.tmp
+
+# Python and operating-system artifacts
+**/__pycache__/
+*.py[cod]
+.DS_Store
+
+# Logs and editor-local files
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
