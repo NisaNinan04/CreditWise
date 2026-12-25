@@ -7,12 +7,15 @@ const workspaceRoutes = require("./routes/workspaceRoutes");
 
 const app = express();
 
+// Render server configuration
 const PORT = process.env.PORT || 5000;
 const HOST = "0.0.0.0";
 
+// Ollama configuration
 const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
 const MODEL = process.env.OLLAMA_MODEL || "qwen2.5:3b";
 
+// Allowed frontend origins
 const ALLOWED_ORIGINS = (
   process.env.CLIENT_ORIGIN ||
   "http://localhost:5173,http://127.0.0.1:5173"
@@ -239,10 +242,13 @@ app.get("/api/health", async (req, res) => {
     });
 
   } catch (error) {
+    console.error("Ollama health check failed:", error.message);
+
     res.status(503).json({
       server: "online",
       ollama: "disconnected",
-      message: "Please start Ollama."
+      model: MODEL,
+      message: "Please check the Ollama service connection."
     });
   }
 });
@@ -324,6 +330,8 @@ app.post("/api/chat", async (req, res) => {
     }
 
     if (!ollamaResponse.ok) {
+      console.error("Ollama returned status:", ollamaResponse.status);
+
       return res.status(502).json({
         error: "The AI model could not process your request."
       });
@@ -347,7 +355,8 @@ app.post("/api/chat", async (req, res) => {
   } catch (error) {
     console.error(
       "CreditWise AI request failed:",
-      error.name
+      error.name,
+      error.message
     );
 
     if (error.name === "AbortError") {
